@@ -1,32 +1,26 @@
-# Repository Guidelines
+# MarkdownViewr.Windows
 
-## Purpose and Structure
+Level: Installed by others
 
-MarkdownViewr.Windows is a Windows Markdown viewer built with AppKit and WinUI 3. Read `docs/PRODUCT.md`, `docs/TODO.md` and `docs/SESSION-STATE.md` before continuing. The first reader is implemented; full parity and desktop acceptance remain pending. Do not claim requirements passed without evidence.
+Read [AGENTS.workflow.md](AGENTS.workflow.md) and [AGENTS.project.md](AGENTS.project.md) before starting. The project rules there apply to every agent.
 
-`src/MarkdownViewr.Windows.Core/` contains testable logic and view models. `src/MarkdownViewr.Windows/` contains WinUI views and Windows adapters; brand assets are in `Assets/Brand/`. Unit, desktop UI and installed-update probes live under `tests/`. `build/` contains coverage, packaging, setup and release validation tools.
+Use `KofTwentyTwo/standards` on `main` at `~/.local/share/standards`. For a fresh copy, run `git clone --depth 1 --branch main git@git.kof22.com:KofTwentyTwo/standards.git ../kof-standards` in bash.
+Read `CORE.md`, `practice/agents.md`, `code/README.md` and `practice/changes.md`. For the files you change, see `code/csharp.md`, `code/shell.md`, `code/typescript.md`.
 
-## Build and Test
+## Commands
 
-Use Windows and the .NET 10 SDK selected by `global.json`:
-
-```powershell
-dotnet restore MarkdownViewr.Windows.slnx -p:Platform=x64 --locked-mode
-dotnet build MarkdownViewr.Windows.slnx -p:Platform=x64 -warnaserror
-dotnet test tests/MarkdownViewr.Windows.Core.Tests --no-build --settings coverage.runsettings --collect:'XPlat Code Coverage' --results-directory TestResults   # TestResults must start empty
-pwsh -NoProfile -File ./build/Assert-Coverage.ps1 -ResultsDirectory TestResults -Packages MarkdownViewr.Windows.Core
-dotnet test tests/MarkdownViewr.Windows.UiTests --no-build --filter "Category!=Desktop"
-dotnet format MarkdownViewr.Windows.slnx --verify-no-changes --severity warn --no-restore
+```bash
+dotnet build MarkdownViewr.Windows.slnx -p:Platform=x64 -warnaserror && dotnet test tests/MarkdownViewr.Windows.Core.Tests
 ```
 
-Desktop tests require an explicitly available interactive desktop. Run `dotnet test tests/MarkdownViewr.Windows.UiTests --no-build --filter "Category=Desktop"` only when input will not interfere with other work. Preserve 100% measured core coverage; use xUnit and deterministic injected time/filesystem boundaries. Follow `Method_Scenario_Expectation` test names.
+## Map
 
-## Style and Contributions
+`src/` separates renderer logic from the Windows shell. `tests/` and `build/` hold desktop tests and coverage tools.
 
-Follow `.editorconfig`: three-space C# indentation, Allman braces, file-scoped namespaces, PascalCase public members and `_camelCase` private fields. Keep type/method comments and three blank lines between members. YAML uses two spaces. Centralize versions in `Directory.Packages.props` and commit regenerated locks.
+## Traps
 
-Use topic branches, Conventional Commits, signed/DCO commits (`git commit -S -s`), and PRs targeting `main`. Report actual validation, link issues, include UI screenshots and disclose substantial AI assistance. Install both pre-commit and commit-msg hooks. Never fabricate the required human review acknowledgement.
+Treat Markdown and WebView messages as untrusted. Reserve UI tests for an idle interactive Windows desktop.
 
-## Security and Continuity
+## Differences
 
-Treat document content and renderer messages as untrusted; keep native access narrow. Preserve the original MIT notices when adapting Darin's code. Update the threat model for renderer/file-handling changes and maintain the session/task documents. Never commit secrets or publish unsigned production releases. Follow the repository release runbooks and existing authorization boundaries.
+None.
