@@ -1,4 +1,7 @@
-# MarkdownViewr for Windows
+# MarkdownViewr2
+
+The Windows app ships as **MarkdownViewr**. Try the [read-only terminal preview](cli/README.md)
+with `dotnet run --project cli -- README.md` and .NET 10. See [platforms](docs/platforms.md) for native test status.
 
 Read Markdown comfortably, keep up with changes, and turn your notes into something worth sharing.
 

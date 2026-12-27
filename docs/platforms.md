@@ -3,7 +3,7 @@
 The current release is a read-only Windows viewer. Opening a document, searching and changing
 the presentation leave the file untouched. Launching a separate editor hands control to that app.
 
-## What works where
+## Graphical readers
 
 | Task | Windows 10 1809 or later, x64 | macOS, Linux, iPhone and iPad |
 | --- | --- | --- |
@@ -11,8 +11,21 @@ the presentation leave the file untouched. Launching a separate editor hands con
 | Search, navigate headings and inspect source | Reader and source panes | No build in this repository |
 | Print or export a PDF | Print controls | No build in this repository |
 
-Opening a path through Windows file activation launches the graphical reader. There is no
-scriptable renderer, interactive terminal reader or mobile Shortcut in this release.
+Opening a path through Windows file activation launches the graphical reader.
+
+## MarkdownViewr2 terminal preview
+
+The [mdv command](../cli/README.md) uses the existing
+.NET core. Read a UTF-8 snapshot, request an outline, or export passive HTML on a desktop with
+.NET 10. The command has no interactive UI, watcher or print dialog. It is separate from the Windows
+installer. There is no mobile build or Shortcut yet.
+
+The development targets are Windows x64, Linux x64 and macOS x64 and Arm64. The terminal tests
+run locally on Linux and the Windows workflow runs the pipe tests. Mac execution and the minimum OS
+versions for desktop commands still need native verification before release.
+
+Run `dotnet test tests/MarkdownViewr2.Cli.Tests`. Compare `mdv --outline README.md` with the heading order
+in the Windows reader. Pipe a document into `mdv --text -` and confirm no prompt appears.
 
 ## Check a document
 

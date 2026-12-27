@@ -1,5 +1,11 @@
 # Development Tasks
 
+## MarkdownViewr2
+
+- [x] Share the read-only renderer and heading index with a desktop command.
+- [ ] Verify native terminal behavior and package installation on each desktop.
+- [ ] Track native clients, repository naming and Mac migration in [#60](https://git.kof22.com/KofTwentyTwo/MarkdownViewr.Windows/issues/60).
+
 ## Release and follow-up work
 
 - [x] Publish/verify signed stable1.0.2 and dev1.0.2-beta.1 EXE/ZIP releases (#33).

@@ -12,13 +12,16 @@ Read `CORE.md`, `practice/agents.md`, `code/README.md` and `practice/changes.md`
 
 ## Commands
 
+For the desktop command, run `dotnet test tests/MarkdownViewr2.Cli.Tests`. See [mdv](cli/README.md).
+
 ```bash
 dotnet build MarkdownViewr.Windows.slnx -p:Platform=x64 -warnaserror && dotnet test tests/MarkdownViewr.Windows.Core.Tests
 ```
 
 ## Map
 
-`src/` separates renderer logic from the Windows shell. `tests/` and `build/` hold desktop tests and coverage tools.
+`src/` separates renderer logic from the Windows shell. `cli/` hosts the read-only desktop command.
+`tests/` and `build/` hold desktop tests and coverage tools.
 
 ## Traps
 

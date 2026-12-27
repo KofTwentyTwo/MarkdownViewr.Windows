@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+   <PropertyGroup>
+      <OutputType>Exe</OutputType>
+      <TargetFramework>net10.0</TargetFramework>
+      <Product>MarkdownViewr2</Product>
+   </PropertyGroup>
+   <ItemGroup>
+      <ProjectReference Include="../src/MarkdownViewr.Windows.Core/MarkdownViewr.Windows.Core.csproj" />
+   </ItemGroup>
+</Project>

@@ -1,7 +1,7 @@
 # Threat model: MarkdownViewr
 
-- **Version reviewed:** first reader implementation
-- **Last reviewed:** 2026-10-11
+- **Version reviewed:** Windows reader and desktop terminal preview
+- **Last reviewed:** 2026-12-27
 - **Method:** data flow and STRIDE; review again for each attack-surface change.
 
 ## Product and boundaries
@@ -9,7 +9,7 @@
 A per-user WinUI application reads user-selected local Markdown. AppKit supplies
 settings, logging, crash handling and Velopack updates. The UI-free core parses and
 sanitizes Markdown. WebView2 displays the sanitized result through an intercepted
-HTTPS origin. No application HTTP server or scriptable command-line head exists.
+HTTPS origin. The desktop command also accepts UTF-8 files and standard input. Neither host runs an HTTP server.
 
 Document text, HTML, links, images and filesystem aliases are untrusted. The user
 selects the document; this authorizes reading it and passive images within its
@@ -19,6 +19,8 @@ physical directory. It does not authorize native commands or remote resource acc
 
 | Interface | Control |
 | --- | --- |
+| Terminal document | Read one file or stream, reject invalid UTF-8 and enforce the shared character limit before parsing. Deeply nested HTML can still take significant CPU time despite the size limit. No editor, document commands, settings or network fetches. Never echo paths in diagnostics. |
+| Terminal output | Sanitize Markdown before projecting text, remove terminal controls after decoding entities, and keep application escape sequences out of pipes. HTML output restricts resource loading via CSP. Follow links only in a trusted browser. |
 | Picker / literal process argument | Read-only bounded snapshot; no shell interpolation |
 | Frontmatter | Bounded by document limit; complete leading delimiters only; metadata values HTML-escaped; Markdown mode uses the same sanitizer; no YAML execution or native commands |
 | Markdown / raw HTML | Explicit tag/attribute/scheme allowlist; disabled checkbox inputs; no authored scripts, CSS or IDs; only bounded code-language and fixed document classes survive |

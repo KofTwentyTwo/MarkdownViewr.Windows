@@ -18,6 +18,10 @@ jobs:
         Remove-Item Env:Platform
         dotnet test tests/MarkdownViewr.Windows.Core.Tests --no-build --settings coverage.runsettings --collect:"XPlat Code Coverage" --logger trx --results-directory TestResults
         pwsh -NoProfile -File ./build/Assert-Coverage.ps1 -ResultsDirectory TestResults -Packages MarkdownViewr.Windows.Core
+        dotnet restore tests/MarkdownViewr2.Cli.Tests --locked-mode
+        dotnet test tests/MarkdownViewr2.Cli.Tests --no-restore
+        dotnet format cli/mdv.csproj --verify-no-changes --severity warn --no-restore
+        dotnet format tests/MarkdownViewr2.Cli.Tests --verify-no-changes --severity warn --no-restore
         # PowerShell build scripts: analyzer and Pester boundary tests with pinned modules saved to the job's temp directory.
         $modules = Join-Path ($env:RUNNER_TEMP ?? [IO.Path]::GetTempPath()) "psmodules-$env:GITHUB_RUN_ID"
         New-Item -ItemType Directory -Force -Path $modules | Out-Null
