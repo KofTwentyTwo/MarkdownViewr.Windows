@@ -5,7 +5,7 @@ Updated: 2026-12-27
 ## MarkdownViewr2
 
 The desktop command uses the existing managed renderer without starting WinUI.
-Linux pipe tests pass. The Windows package identity is unchanged.
+Linux pipe and interactive tests pass. The Windows package identity is unchanged.
 See [platforms](platforms.md) for build and validation scope.
 
 ## Windows release history from 2026-10-13

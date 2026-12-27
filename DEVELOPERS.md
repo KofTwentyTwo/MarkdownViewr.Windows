@@ -9,6 +9,7 @@ Use Windows 10 1809 or later, Microsoft Edge WebView2 Runtime, and the .NET 10 S
 - `src/MarkdownViewr.Windows.Core/`: testable document, rendering, theme, and view-model logic.
 - `src/MarkdownViewr.Windows/`: WinUI views, WebView2 integration, Windows adapters, and `Assets/Brand/`.
 - [cli/](cli/README.md) builds the cross-platform .NET 10 desktop command without WinUI.
+- [tui/](tui/Pager.cs) builds into the same executable and handles keyboard navigation.
 - `tests/`: xUnit core and command tests, native/published UI acceptance, and installed-update probes.
 - `build/`: coverage, repository setup, packaging, signing, and lifecycle validation.
 - `docs/`: product scope, ADRs, security evidence, and release runbooks.

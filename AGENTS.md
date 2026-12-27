@@ -8,11 +8,12 @@ Read [`practice/cross-platform-apps.md`](https://git.kof22.com/KofTwentyTwo/stan
 Read [AGENTS.workflow.md](AGENTS.workflow.md) and [AGENTS.project.md](AGENTS.project.md) before starting. The project rules there apply to every agent.
 
 Use `KofTwentyTwo/standards` on `main` at `~/.local/share/standards`. For a fresh copy, run `git clone --depth 1 --branch main git@git.kof22.com:KofTwentyTwo/standards.git ../kof-standards` in bash.
-Read `CORE.md`, `practice/agents.md`, `code/README.md` and `practice/changes.md`. For the files you change, see `code/csharp.md`, `code/shell.md`, `code/typescript.md`.
+Read `CORE.md`, `practice/agents.md`, `code/README.md` and `practice/changes.md`. For the files you change, see `code/csharp.md`, `code/shell.md`, `code/typescript.md`, `code/python.md`.
 
 ## Commands
 
-For the desktop command, run `dotnet test tests/MarkdownViewr2.Cli.Tests`. See [mdv](cli/README.md).
+For the desktop command, run `dotnet test tests/MarkdownViewr2.Cli.Tests`. On Linux or macOS also
+run `uvx --python 3.13 pytest@8.4.2 -q tests/test_terminal.py`. See [mdv](cli/README.md).
 
 ```bash
 dotnet build MarkdownViewr.Windows.slnx -p:Platform=x64 -warnaserror && dotnet test tests/MarkdownViewr.Windows.Core.Tests
@@ -21,6 +22,7 @@ dotnet build MarkdownViewr.Windows.slnx -p:Platform=x64 -warnaserror && dotnet t
 ## Map
 
 `src/` separates renderer logic from the Windows shell. `cli/` hosts the read-only desktop command.
+`tui/` contains the keyboard reader.
 `tests/` and `build/` hold desktop tests and coverage tools.
 
 ## Traps

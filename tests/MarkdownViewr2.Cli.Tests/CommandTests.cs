@@ -117,7 +117,7 @@ public sealed class CommandTests
    ////////////////////////////////////////////////////////////////////////////////////////////////////////
    [Theory]
    [InlineData("--invalid", 2)]
-   [InlineData("--outline", 2)]
+   [InlineData("--tui", 2)]
    [InlineData("missing/private-document.md", 1)]
    public async Task Main_InvalidRequest_ReportsOnlyOnErrorPipeAsync(string argument, int expected)
    {
@@ -145,6 +145,7 @@ public sealed class CommandTests
          Assert.NotEmpty(result.Error);
       }
       Assert.Equal(2, (await RunAsync([], "--invalid", "file.md")).Code);
+      Assert.Equal(2, (await RunAsync([], "--tui", "file.md")).Code);
       Assert.Contains("MarkdownViewr2", (await RunAsync([], "--help")).Output, StringComparison.Ordinal);
       Assert.NotEmpty((await RunAsync([], "--version")).Output);
    }

@@ -20,11 +20,11 @@ internal static class Program
 {
    private const string Usage = """
       MarkdownViewr2 - read a Markdown document
-      mdv [--text | --html | --outline] FILE
+      mdv [--text | --html | --outline | --tui] FILE
       mdv --help | --version
 
       Use - for UTF-8 standard input. Piped output defaults to plain text.
-      Read one file or pipe Markdown into mdv. No window is opened.
+      Open a file interactively to scroll. Press ? for help and q to quit.
       """;
 
 
@@ -49,19 +49,31 @@ internal static class Program
       {
          args = ["-"];
       }
-      if(args is not ([_] or ["--text" or "--html" or "--outline", _]) ||
+      if(args is not ([_] or ["--text" or "--html" or "--outline" or "--tui", _]) ||
          (args[^1].StartsWith('-') && !string.Equals(args[^1], "-", StringComparison.Ordinal)))
       {
          Console.Error.WriteLine(Usage);
          return 2;
       }
       string path = args[^1];
-      string mode = args.Length == 2 ? args[0] : "--text";
+      string? term = Environment.GetEnvironmentVariable("TERM");
+      bool interactive = !string.Equals(path, "-", StringComparison.Ordinal) && !Console.IsInputRedirected && !Console.IsOutputRedirected &&
+         !string.Equals(term, "dumb", StringComparison.Ordinal) && (OperatingSystem.IsWindows() || !string.IsNullOrEmpty(term));
+      string mode = args.Length == 2 ? args[0] : interactive ? "--tui" : "--text";
+      if(string.Equals(mode, "--tui", StringComparison.Ordinal) && !interactive)
+      {
+         Console.Error.WriteLine("mdv: --tui requires a file and an interactive terminal.");
+         return 2;
+      }
 
       try
       {
          string source = Read(path);
          string output = Render(source, mode);
+         if(string.Equals(mode, "--tui", StringComparison.Ordinal))
+         {
+            return Pager.Show(output, required: args.Length == 2);
+         }
          Console.Write(output);
          return 0;
       }

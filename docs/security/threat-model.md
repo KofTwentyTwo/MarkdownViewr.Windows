@@ -20,7 +20,7 @@ physical directory. It does not authorize native commands or remote resource acc
 | Interface | Control |
 | --- | --- |
 | Terminal document | Read one file or stream, reject invalid UTF-8 and enforce the shared character limit before parsing. Deeply nested HTML can still take significant CPU time despite the size limit. No editor, document commands, settings or network fetches. Never echo paths in diagnostics. |
-| Terminal output | Sanitize Markdown before projecting text, remove terminal controls after decoding entities, and keep application escape sequences out of pipes. HTML output restricts resource loading via CSP. Follow links only in a trusted browser. |
+| Terminal output | Sanitize Markdown before projecting text, remove terminal controls after decoding entities, and keep application escape sequences out of pipes. The reader alone issues cursor commands, then restores the screen and Ctrl+C handling on exit. HTML output restricts resource loading via CSP. Follow links only in a trusted browser. |
 | Picker / literal process argument | Read-only bounded snapshot; no shell interpolation |
 | Frontmatter | Bounded by document limit; complete leading delimiters only; metadata values HTML-escaped; Markdown mode uses the same sanitizer; no YAML execution or native commands |
 | Markdown / raw HTML | Explicit tag/attribute/scheme allowlist; disabled checkbox inputs; no authored scripts, CSS or IDs; only bounded code-language and fixed document classes survive |

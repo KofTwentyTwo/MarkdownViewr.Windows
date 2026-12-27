@@ -15,16 +15,17 @@ Opening a path through Windows file activation launches the graphical reader.
 
 ## MarkdownViewr2 terminal preview
 
-The [mdv command](../cli/README.md) uses the existing
+The [mdv command](../cli/README.md) and [interactive reader](../tui/Pager.cs) share the existing
 .NET core. Read a UTF-8 snapshot, request an outline, or export passive HTML on a desktop with
-.NET 10. The command has no interactive UI, watcher or print dialog. It is separate from the Windows
+.NET 10. The terminal has no editor, watcher or print dialog. It is separate from the Windows
 installer. There is no mobile build or Shortcut yet.
 
 The development targets are Windows x64, Linux x64 and macOS x64 and Arm64. The terminal tests
 run locally on Linux and the Windows workflow runs the pipe tests. Mac execution and the minimum OS
 versions for desktop commands still need native verification before release.
 
-Run `dotnet test tests/MarkdownViewr2.Cli.Tests`. Compare `mdv --outline README.md` with the heading order
+Run `dotnet test tests/MarkdownViewr2.Cli.Tests`. Open `README.md` with `mdv --tui`, use **?** for
+help, resize the terminal and press **q**. Compare `mdv --outline README.md` with the heading order
 in the Windows reader. Pipe a document into `mdv --text -` and confirm no prompt appears.
 
 ## Check a document
