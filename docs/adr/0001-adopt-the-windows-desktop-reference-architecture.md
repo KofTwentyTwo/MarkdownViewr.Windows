@@ -6,7 +6,7 @@
 ## Context
 
 MarkdownViewr is a Windows desktop application. KofTwentyTwo publishes a
-[reference architecture for Windows desktop applications](https://github.com/KofTwentyTwo/standards/blob/main/architecture/windows-desktop-app.md)
+[reference architecture for Windows desktop applications](https://git.kof22.com/KofTwentyTwo/standards/src/tag/v1.2.1/architecture/windows-desktop-app.md)
 and an app template that implements it, proven in gclo 1.0 and factored into the
 KofTwentyTwo AppKit packages. Building the shell (startup, updates, logging, settings,
 credentials, crash handling, release pipeline) from scratch would repeat that work and

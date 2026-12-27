@@ -10,7 +10,7 @@ Report security vulnerabilities privately according to [SECURITY.md](SECURITY.md
 
 ## Development workflow
 
-This Product follows the [KofTwentyTwo standards](https://github.com/KofTwentyTwo/standards).
+This project follows the [KofTwentyTwo standards](https://git.kof22.com/KofTwentyTwo/standards).
 
 1. Branch from `main` using `<type>/<short-description>`, for example `fix/source-highlighting`.
 2. Follow the [developer guide](DEVELOPERS.md), install both pre-commit and commit-msg hooks, and run the relevant quality gates.

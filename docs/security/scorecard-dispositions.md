@@ -8,7 +8,7 @@ This assessment does not fabricate a vulnerability waiver, independent reviewer,
 ## Single-maintainer review and branch controls
 
 The owner selected the single-maintainer policy. Approved
-[EX-0001](https://github.com/KofTwentyTwo/standards/blob/main/exceptions/register.md#ex-0001)
+[EX-0001](https://git.kof22.com/KofTwentyTwo/standards/src/tag/v1.2.1/exceptions/register.md#ex-0001)
 applies to every KofTwentyTwo repository and records the missing non-author
 human approval as an accepted risk, with compensating controls.
 

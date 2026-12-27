@@ -62,7 +62,7 @@ For a bug report, include the version from **Help → About**, your Windows vers
 
 Want to help? Start with [CONTRIBUTING.md](CONTRIBUTING.md). Build commands, tests, architecture, and release verification are in [DEVELOPERS.md](DEVELOPERS.md).
 
-This is a Product-tier project adopting the [KofTwentyTwo standards](https://github.com/KofTwentyTwo/standards), built with AppKit and WinUI 3. OpenSSF enrollment is active; registration does not mean a passing badge has been earned.
+MarkdownViewr uses AppKit and WinUI 3. See the [KofTwentyTwo standards](https://git.kof22.com/KofTwentyTwo/standards) and the [cross-platform app guide](https://git.kof22.com/KofTwentyTwo/standards/src/commit/d8b16dc19b4a3e747e44d5a429567e76821c4a85/practice/cross-platform-apps.md). OpenSSF enrollment is active; registration does not mean a passing badge has been earned.
 
 ## Credits and license
 

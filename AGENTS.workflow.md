@@ -1,7 +1,7 @@
 # MarkdownViewr
 
 A KofTwentyTwo Windows desktop app (WinUI 3, .NET 10) built on the KofTwentyTwo AppKit
-packages, following the KofTwentyTwo standards (github.com/KofTwentyTwo/standards) and
+packages, following the [KofTwentyTwo standards](https://git.kof22.com/KofTwentyTwo/standards) and
 its Windows desktop reference architecture.
 
 ## Commands

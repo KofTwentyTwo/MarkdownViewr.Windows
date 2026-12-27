@@ -18,10 +18,10 @@ app's attack surface is described in its
 
 ## What to expect
 
-KofTwentyTwo follows coordinated vulnerability disclosure. Timeframes are counted
-from the day the report arrives and come from the
-[KofTwentyTwo security program](https://github.com/KofTwentyTwo/standards/blob/main/policies/security-program.md)
-(targets until the standards reach v1.0.0, commitments from then on):
+KofTwentyTwo follows coordinated vulnerability disclosure. Timeframes run from the day the report arrives.
+The [security standard](https://git.kof22.com/KofTwentyTwo/standards/src/branch/main/practice/security.md)
+sets fix deadlines. This project retains the reporting commitments in the
+[original security program](https://git.kof22.com/KofTwentyTwo/standards/src/tag/v1.2.1/policies/security-program.md).
 
 | Step | Target |
 | --- | --- |

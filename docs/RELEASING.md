@@ -1,7 +1,7 @@
 # Releasing MarkdownViewr
 
 Releases follow the
-[KofTwentyTwo release standard](https://github.com/KofTwentyTwo/standards/blob/main/standards/releases.md).
+[KofTwentyTwo release standard](https://git.kof22.com/KofTwentyTwo/standards/src/branch/main/practice/releases.md).
 Pushing a protected `v*` tag on `main` runs [`.github/workflows/release.yml`](../.github/workflows/release.yml),
 which calls the shared `release-velopack.yml` workflow in KofTwentyTwo/standards.
 
