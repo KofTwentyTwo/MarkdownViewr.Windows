@@ -12,6 +12,8 @@ MarkdownViewr is a dedicated Windows reader for project documentation, notes, an
 
 ![MarkdownViewr displaying project notes with the GitHub Light palette](docs/images/reading-light.png)
 
+[Platforms](docs/platforms.md) · Supported features, builds and verification
+
 ## Make Markdown easier to read
 
 - **Make it your own.** Choose from 20 document palettes, customize typography, and use a light, dark, or system app appearance.
