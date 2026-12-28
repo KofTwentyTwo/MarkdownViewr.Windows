@@ -4,6 +4,7 @@ Updated: 2026-12-27
 
 ## MarkdownViewr2
 
+The [native binding](../core/README.md) targets Linux x64. Qt and Apple app integration are separate work.
 The desktop command uses the existing managed renderer without starting WinUI.
 Linux pipe and interactive tests pass. The Windows package identity is unchanged.
 See [platforms](platforms.md) for build and validation scope.

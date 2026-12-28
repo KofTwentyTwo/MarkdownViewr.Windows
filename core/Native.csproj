@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+   <PropertyGroup>
+      <TargetFramework>net10.0</TargetFramework>
+      <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+      <AssemblyName>libMarkdownViewr2Native</AssemblyName>
+      <PublishAot>true</PublishAot>
+      <NativeLib>Shared</NativeLib>
+      <RuntimeIdentifier>$(NETCoreSdkRuntimeIdentifier)</RuntimeIdentifier>
+   </PropertyGroup>
+   <ItemGroup>
+      <ProjectReference Include="../src/MarkdownViewr.Windows.Core/MarkdownViewr.Windows.Core.csproj" />
+   </ItemGroup>
+</Project>

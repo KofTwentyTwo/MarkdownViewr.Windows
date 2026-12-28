@@ -14,6 +14,22 @@ namespace MarkdownViewr.Windows.Core.Tests;
 /// <summary>Verifies useful document output and hostile-markup boundaries before browser integration.</summary>
 public sealed class MarkdownRendererTests
 {
+   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+   /// <summary>Native hosts show HTML as text without losing Markdown formatting or changing the default.</summary> //
+   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+   [Fact]
+   public void Render_NativeHost_TreatsRawTagsAsText()
+   {
+      const string Markdown = "**Ready** <table><tr><td>\n\n<div>Text</div>";
+      using IHtmlDocument page = new HtmlParser().ParseDocument(MarkdownRenderer.CreateForNativeHost().Render(Markdown));
+      Assert.Null(page.QuerySelector("table, div"));
+      Assert.Equal("Ready", page.QuerySelector("strong")!.TextContent);
+      Assert.Contains("<table><tr><td>", page.Body!.TextContent, StringComparison.Ordinal);
+      Assert.Contains("<div>Text</div>", page.Body.TextContent, StringComparison.Ordinal);
+   }
+
+
+
    /// <summary>GFM content retains headings, tables, task markers, strikethrough and fenced code.</summary>
    [Fact]
    public void Render_GfmDocument_PreservesRequiredFormatting()

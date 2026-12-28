@@ -11,7 +11,8 @@ the presentation leave the file untouched. Launching a separate editor hands con
 | Search, navigate headings and inspect source | Reader and source panes | No build in this repository |
 | Print or export a PDF | Print controls | No build in this repository |
 
-Opening a path through Windows file activation launches the graphical reader.
+Opening a path through Windows file activation launches the graphical reader. The
+[native renderer](../core/README.md) has a Linux x64 test host without a graphical window.
 
 ## MarkdownViewr2 terminal preview
 
@@ -21,8 +22,9 @@ The [mdv command](../cli/README.md) and [interactive reader](../tui/Pager.cs) sh
 installer. There is no mobile build or Shortcut yet.
 
 The development targets are Windows x64, Linux x64 and macOS x64 and Arm64. The terminal tests
-run locally on Linux and the Windows workflow runs the pipe tests. Mac execution and the minimum OS
-versions for desktop commands still need native verification before release.
+run locally on Linux and the Windows workflow runs the pipe tests. The CLI also passed on
+[macOS Arm64](https://git.kof22.com/KofTwentyTwo/MarkdownViewr.Windows/pulls/62#issuecomment-23360).
+Check minimum desktop OS versions and interactive consoles before release.
 
 Run `dotnet test tests/MarkdownViewr2.Cli.Tests`. Open `README.md` with `mdv --tui`, use **?** for
 help, resize the terminal and press **q**. Compare `mdv --outline README.md` with the heading order

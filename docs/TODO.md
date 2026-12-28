@@ -3,6 +3,7 @@
 ## MarkdownViewr2
 
 - [x] Share the read-only renderer and heading index with a desktop command and terminal reader.
+- [ ] Connect the native renderer to Qt and Swift. Check the same shared documents on each host.
 - [ ] Verify native terminal behavior and package installation on each desktop.
 - [ ] Track native clients, repository naming and Mac migration in [#60](https://git.kof22.com/KofTwentyTwo/MarkdownViewr.Windows/issues/60).
 

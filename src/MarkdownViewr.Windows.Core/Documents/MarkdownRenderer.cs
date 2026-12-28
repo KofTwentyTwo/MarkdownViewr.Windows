@@ -34,6 +34,23 @@ public sealed class MarkdownRenderer
 
    /// <summary>Allows document formatting without scripts, CSS, forms or native host capabilities.</summary>
    public MarkdownRenderer(MarkdownExtensions? extensions = null)
+      : this(extensions, allowHtml: true)
+   {
+   }
+
+
+
+   /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+   /// <summary>Keep authored tags literal so malformed HTML cannot nest otherwise independent Markdown blocks.</summary> //
+   /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+   public static MarkdownRenderer CreateForNativeHost() => new(null, allowHtml: false);
+
+
+
+   /////////////////////////////////////////////////////////////////////////////////////////////////////////
+   /// <summary>Use one pipeline and sanitizer policy for both literal and authored HTML modes.</summary> //
+   /////////////////////////////////////////////////////////////////////////////////////////////////////////
+   private MarkdownRenderer(MarkdownExtensions? extensions, bool allowHtml)
    {
       _extensions = extensions ?? new MarkdownExtensions();
       MarkdownPipelineBuilder pipeline = new MarkdownPipelineBuilder()
@@ -42,6 +59,10 @@ public sealed class MarkdownRenderer
          .UseEmphasisExtras(_extensions.EmphasisOptions)
          .UseAutoLinks()
          .UsePreciseSourceLocation();
+      if(!allowHtml)
+      {
+         pipeline.DisableHtml();
+      }
       pipeline.DocumentProcessed += PreserveLiteralExtensionBoundaries;
       _pipeline = pipeline.Build();
       _sanitizer = new HtmlSanitizer();
