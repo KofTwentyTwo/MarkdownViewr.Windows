@@ -1,0 +1,10 @@
+/*
+ * Copyright (c) 2026 James Maes (KofTwentyTwo)
+ * SPDX-License-Identifier: MIT
+ */
+
+module CMarkdown [system] {
+   header "../../../core/mdv.h"
+   link "MarkdownViewr2Native"
+   export *
+}

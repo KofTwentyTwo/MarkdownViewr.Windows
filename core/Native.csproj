@@ -6,6 +6,7 @@
       <PublishAot>true</PublishAot>
       <NativeLib>Shared</NativeLib>
       <RuntimeIdentifier>$(NETCoreSdkRuntimeIdentifier)</RuntimeIdentifier>
+      <RuntimeIdentifiers>linux-x64;osx-arm64;osx-x64</RuntimeIdentifiers>
    </PropertyGroup>
    <ItemGroup>
       <ProjectReference Include="../src/MarkdownViewr.Windows.Core/MarkdownViewr.Windows.Core.csproj" />

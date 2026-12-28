@@ -14,6 +14,13 @@ the presentation leave the file untouched. Launching a separate editor hands con
 Opening a path through Windows file activation launches the graphical reader. The
 [native renderer](../core/README.md) also powers the Linux x64 preview.
 
+## Apple integration
+
+The [Swift package](../apple/README.md) uses the same renderer for document snapshots.
+All four tests passed on Linux x64 and macOS 27.2.1 Arm64. The test binary targets macOS 14.
+Tests on macOS 14, Mac x64 and iOS remain pending. The Mac, iPhone and iPad apps still need
+native builds and tests.
+
 ## Linux graphical preview
 
 Build the [Qt reader](../linux/README.md) on Debian 13 x64. Open [Trip.md](../shared/Trip.md)

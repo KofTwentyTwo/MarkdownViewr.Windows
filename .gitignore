@@ -486,3 +486,7 @@ $RECYCLE.BIN/
 
 # Default Pester CI report from local runs.
 testResults.xml
+
+# Swift Package Manager build output and workspace settings
+/apple/.build/
+/apple/.swiftpm/

@@ -4,6 +4,8 @@
 
 ### Added
 
+- The [Swift package](apple/README.md) exposes Markdown source and passive HTML to Apple clients.
+
 - The [Linux preview](linux/README.md) opens local files and searches rendered text or Markdown source.
 
 - Native viewers can call the [renderer](core/README.md) through a versioned C interface.

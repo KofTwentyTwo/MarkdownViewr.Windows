@@ -1,6 +1,6 @@
 # Threat model: MarkdownViewr
 
-- **Version reviewed:** Windows reader, desktop terminal preview, native renderer and Linux window
+- **Version reviewed:** Windows reader, desktop terminal preview, native renderer, Linux window and Swift binding
 - **Last reviewed:** 2026-12-27
 - **Method:** data flow and STRIDE; review again for each attack-surface change.
 
@@ -19,6 +19,7 @@ physical directory. It does not authorize native commands or remote resource acc
 
 | Interface | Control |
 | --- | --- |
+| Swift binding | Accept up to 48 MiB from the host. Keep both borrowed buffers inside the synchronous call. Copy and validate UTF-8 before returning. Never open a file, interpret the source as HTML or grant navigation rights from the binding. |
 | Linux window | Read one user-selected regular file, up to 48 MiB and 16 Mi UTF-16 code units. Keep paths out of Qt option parsing. Use a literal source pane and a read-only HTML view. Reject resource loads and disable navigation and drops. Wait for active work before leaving the shell. |
 | Native renderer | Trusted native callers supply valid pointers. Check version, byte count and callback. Reject malformed UTF-8. Disable raw HTML in Markdig so unclosed tags cannot combine separate Markdown blocks into deeply nested HTML on small worker stacks. Other complex input may still be slow. Use the shared sanitizer and remove inputs, images and every href and src attribute. Return borrowed bytes synchronously. Hosts must prevent script execution, navigation and external resource loading. |
 | Terminal document | Read one file or stream, reject invalid UTF-8 and enforce the shared character limit before parsing. Deeply nested HTML can still take significant CPU time despite the size limit. No editor, document commands, settings or network fetches. Never echo paths in diagnostics. |

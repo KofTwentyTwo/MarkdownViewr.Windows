@@ -21,8 +21,9 @@ dotnet format core/Native.csproj --no-restore --verify-no-changes --severity war
 
 The [native test](../tests/native/renderer.cpp) links the built shared library. Compare the
 [checklist](../shared/Trip.md) with `dotnet run --project cli -- --text shared/Trip.md`.
-The first item reads `[x] Passport` and the second reads `[ ] Camera`. The Linux lock includes
-the native compiler for x64. Other targets need their own build and validation.
+The first item reads `[x] Passport` and the second reads `[ ] Camera`. The lock includes
+native compilers for Linux x64 and Mac Arm64 and x64. The [Swift package](../apple/README.md)
+links this library for its tests. Mac Arm64 passed. Mac x64 and iOS validation remain pending.
 
 ## Host contract
 

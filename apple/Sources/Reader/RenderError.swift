@@ -1,0 +1,12 @@
+/*
+ * Copyright (c) 2026 James Maes (KofTwentyTwo)
+ * SPDX-License-Identifier: MIT
+ */
+
+////////////////////////////////////////////////////////////////////////////
+// Errors do not include paths or document contents from the native call. //
+////////////////////////////////////////////////////////////////////////////
+public enum RenderError: Error {
+   case tooLarge
+   case rejected
+}
