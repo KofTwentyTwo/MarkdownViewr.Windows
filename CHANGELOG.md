@@ -4,6 +4,8 @@
 
 ### Added
 
+- The [Linux preview](linux/README.md) opens local files and searches rendered text or Markdown source.
+
 - Native viewers can call the [renderer](core/README.md) through a versioned C interface.
   Native readers display embedded HTML as text.
 - MarkdownViewr2 has a read-only [desktop terminal preview](cli/README.md). Read a local file,

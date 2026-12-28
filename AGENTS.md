@@ -12,6 +12,8 @@ Read `CORE.md`, `practice/agents.md`, `code/README.md` and `practice/changes.md`
 
 ## Commands
 
+After building the renderer, check [Linux](linux/README.md) with `(cd linux && cmake --workflow --preset ci)`.
+
 For the [native renderer](core/README.md), publish first and run `(cd tests/native && cmake --workflow --preset ci)`.
 
 For the desktop command, run `dotnet test tests/MarkdownViewr2.Cli.Tests`. On Linux or macOS also
@@ -23,7 +25,7 @@ dotnet build MarkdownViewr.Windows.slnx -p:Platform=x64 -warnaserror && dotnet t
 
 ## Map
 
-`core/` exposes the managed renderer to native hosts. `shared/` holds cross-client fixtures.
+`linux/` hosts Qt. `core/` exposes the managed renderer to native hosts. `shared/` holds cross-client fixtures.
 
 `src/` separates renderer logic from the Windows shell. `cli/` hosts the read-only desktop command.
 `tui/` contains the keyboard reader.
@@ -35,4 +37,4 @@ Treat Markdown and WebView messages as untrusted. Reserve UI tests for an idle i
 
 ## Differences
 
-None.
+Qt Core, Gui, Widgets and Concurrent use LGPL-3.0 via replaceable system libraries for the standard Linux UI.

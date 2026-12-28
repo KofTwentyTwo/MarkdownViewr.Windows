@@ -11,6 +11,7 @@ Use Windows 10 1809 or later, Microsoft Edge WebView2 Runtime, and the .NET 10 S
 - [cli/](cli/README.md) builds the cross-platform .NET 10 desktop command without WinUI.
 - [tui/](tui/Pager.cs) builds into the same executable and handles keyboard navigation.
 - [core/](core/README.md) exports the renderer through a C interface. [tests/native/](tests/native/) uses the [shared fixtures](shared/).
+- [linux/](linux/README.md) hosts the Qt 6 window and its offscreen integration test.
 - `tests/`: xUnit core and command tests, native/published UI acceptance, and installed-update probes.
 - `build/`: coverage, repository setup, packaging, signing, and lifecycle validation.
 - `docs/`: product scope, ADRs, security evidence, and release runbooks.

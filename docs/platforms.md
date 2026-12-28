@@ -5,14 +5,21 @@ the presentation leave the file untouched. Launching a separate editor hands con
 
 ## Graphical readers
 
-| Task | Windows 10 1809 or later, x64 | macOS, Linux, iPhone and iPad |
+| Task | Windows 10 1809 or later, x64 | macOS, iPhone and iPad |
 | --- | --- | --- |
 | Read a file and follow saved changes | WinUI 3 window | No build in this repository |
 | Search, navigate headings and inspect source | Reader and source panes | No build in this repository |
 | Print or export a PDF | Print controls | No build in this repository |
 
 Opening a path through Windows file activation launches the graphical reader. The
-[native renderer](../core/README.md) has a Linux x64 test host without a graphical window.
+[native renderer](../core/README.md) also powers the Linux x64 preview.
+
+## Linux graphical preview
+
+Build the [Qt reader](../linux/README.md) on Debian 13 x64. Open [Trip.md](../shared/Trip.md)
+with Ctrl+O. Find Passport with Ctrl+F and Return, then inspect the same content in Source.
+The offscreen test covers these panes and error recovery. Live reload, the heading sidebar,
+PDF export, packages, desktop accessibility checks and upgrade tests remain pending.
 
 ## MarkdownViewr2 terminal preview
 

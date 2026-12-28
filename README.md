@@ -1,5 +1,7 @@
 # MarkdownViewr2
 
+Build the [Linux reader preview](linux/README.md) to search a document or view its source.
+
 The Windows app ships as **MarkdownViewr**. Try the [read-only terminal preview](cli/README.md)
 with `dotnet run --project cli -- README.md` and .NET 10. See [platforms](docs/platforms.md) for native test status.
 
