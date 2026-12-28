@@ -1,6 +1,6 @@
 # Threat model: MarkdownViewr
 
-- **Version reviewed:** Windows reader, desktop terminal preview, native renderer, Linux window and Swift binding
+- **Version reviewed:** Windows reader, desktop terminal preview, native renderer, Linux window, Swift binding and SwiftUI viewer
 - **Last reviewed:** 2026-12-27
 - **Method:** data flow and STRIDE; review again for each attack-surface change.
 
@@ -19,6 +19,7 @@ physical directory. It does not authorize native commands or remote resource acc
 
 | Interface | Control |
 | --- | --- |
+| SwiftUI viewer | Open only a picker selection or the bundled checklist. Display source as literal text. Use a new nonpersistent WebKit view for each rendered snapshot with scripts disabled, no handlers, no base URL and a policy allowing the initial blank page only. Block resource loads with a content security policy. No remembered locations or document logs. The Mac preview is unsandboxed. Test WebKit rendering and read-only file access under the proposed sandbox on a release runner before distribution. |
 | Selected Apple file | Require a local absolute file URL without an explicit host or encoded NUL from the picker. Use temporary security scope where provided. Open read-only, nonblocking and without following the last symlink. Check the descriptor for a regular file and cap the read at 48 MiB plus one probe byte. Release access before rendering on a dedicated thread. Mounted files can involve remote storage. The helper does not enforce a directory boundary. |
 | Swift binding | Accept up to 48 MiB from the host. Keep both borrowed buffers inside the synchronous call. Copy and validate UTF-8 before returning. Never open a file, interpret the source as HTML or grant navigation rights from the binding. |
 | Linux window | Read one user-selected regular file, up to 48 MiB and 16 Mi UTF-16 code units. Keep paths out of Qt option parsing. Use a literal source pane and a read-only HTML view. Reject resource loads and disable navigation and drops. Wait for active work before leaving the shell. |

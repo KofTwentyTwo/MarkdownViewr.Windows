@@ -7,9 +7,9 @@ the presentation leave the file untouched. Launching a separate editor hands con
 
 | Task | Windows 10 1809 or later, x64 | macOS, iPhone and iPad |
 | --- | --- | --- |
-| Read a file and follow saved changes | WinUI 3 window | No build in this repository |
-| Search, navigate headings and inspect source | Reader and source panes | No build in this repository |
-| Print or export a PDF | Print controls | No build in this repository |
+| Read a file and follow saved changes | WinUI 3 window | Open a snapshot with Command-O. Reopen to refresh. |
+| Search, navigate headings and inspect source | Reader and source panes | Command-U toggles Source. Search and headings pending. |
+| Print or export a PDF | Print controls | Pending |
 
 Opening a path through Windows file activation launches the graphical reader. The
 [native renderer](../core/README.md) also powers the Linux x64 preview.
@@ -18,8 +18,14 @@ Opening a path through Windows file activation launches the graphical reader. Th
 
 The [Swift package](../apple/README.md) uses the same renderer for document snapshots.
 The binding and file tests passed on Linux x64 and macOS 27.2.1 Arm64. The test binary targets macOS 14.
-Arm64 device and simulator libraries passed Swift link checks targeting iOS 17. Execution on macOS 14, Mac x64 and iOS remains pending. The Mac, iPhone and iPad apps still need
-native builds and tests.
+The Arm64 app bundles built with Xcode 27.3 for macOS 14, iOS 17 and iOS Simulator 17.
+An offscreen macOS 27.2.1 test rendered the checklist in light and dark appearances.
+A second navigation left the document unchanged. The test ran without the App Sandbox.
+The iPhone simulator accepted the development build on iOS 27.0. App launches, physical devices,
+older systems, Intel Macs, signed packages and upgrade tests remain unverified.
+
+Build the [Mac](../macos/README.md) or [iOS](../ios/README.md) preview and choose **Read Sample**.
+Verify the packing list, then switch to Source.
 The [mobile renderer](../ios/Renderer/README.md) builds from the shared source. The Swift file reader limits reads on a background thread and releases any temporary access before parsing.
 
 ## Linux graphical preview
@@ -34,7 +40,7 @@ PDF export, packages, desktop accessibility checks and upgrade tests remain pend
 The [mdv command](../cli/README.md) and [interactive reader](../tui/Pager.cs) share the existing
 .NET core. Read a UTF-8 snapshot, request an outline, or export passive HTML on a desktop with
 .NET 10. The terminal has no editor, watcher or print dialog. It is separate from the Windows
-installer. There is no mobile build or Shortcut yet.
+installer. Mobile uses the in-app commands. Shortcuts integration is pending.
 
 The development targets are Windows x64, Linux x64 and macOS x64 and Arm64. The terminal tests
 run locally on Linux and the Windows workflow runs the pipe tests. The CLI also passed on

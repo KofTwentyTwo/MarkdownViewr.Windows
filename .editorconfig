@@ -209,3 +209,14 @@ dotnet_diagnostic.CA1822.severity = none
 # IDE0060: XAML event handlers must keep the (sender, e) signature the XAML compiler wires
 # up, even when a handler uses neither; `dotnet format` cannot see that wiring.
 dotnet_diagnostic.IDE0060.severity = none
+
+[*.{sh,bash}]
+indent_style = space
+###################################
+# Kingsrook: 3-space indentation. #
+###################################
+indent_size = 3
+binary_next_line = true
+switch_case_indent = true
+space_redirects = true
+function_next_line = true

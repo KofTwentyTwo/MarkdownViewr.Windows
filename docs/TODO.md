@@ -6,7 +6,10 @@
 - [x] Open and search a local file with the native renderer in a Linux Qt window.
 - [x] Call the native renderer from Swift and compare the shared checklist on Linux x64 and macOS Arm64.
 - [ ] Exercise the device and simulator libraries inside the apps. Add native Swift CI.
-- [ ] Add SwiftUI readers for Mac, iPhone and iPad.
+- [x] Add SwiftUI readers for Mac, iPhone and iPad.
+- [ ] Verify sandboxed Mac rendering on the release runner. Check for a blank view if WebKit helpers cannot run without network access.
+- [ ] Check the linked iOS runtime’s `statfs` and `fstatfs` calls and applicable disk-space privacy reasons before distribution. Test Source layout on large files.
+- [ ] Verify Files access and accessibility. Add Apple search, keyboard navigation and Shortcuts.
 - [ ] Profile long documents with many paragraphs. Allow cancellation while a document opens.
 - [ ] Verify the Linux desktop and upgrades. Add live reload, outline navigation, printing and native CI.
 - [ ] Verify native terminal behavior and package installation on each desktop.

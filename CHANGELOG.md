@@ -4,6 +4,8 @@
 
 ### Added
 
+- The [Mac](macos/README.md) and [iOS](ios/README.md) previews open Markdown in Reader or Source. Try **Read Sample** without selecting a personal file.
+
 - The Swift reader can load a selected file in the background. The [iOS build](ios/Renderer/README.md) shares the desktop renderer.
 
 - The [Swift package](apple/README.md) exposes Markdown source and passive HTML to Apple clients.

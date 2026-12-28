@@ -2,10 +2,19 @@
 
 The Swift package shares a read-only document between Apple clients. It accepts bytes from
 the host and calls the [native renderer](../core/README.md) through [mdv.h](../core/mdv.h).
-It contains no file picker, shell or editor. The Swift binding and file tests passed on Linux x64 and on
+The separate [SwiftUI viewer](Viewer/ReadingWindow.swift) owns the picker and read-only views. The Swift binding and file tests passed on Linux x64 and on
 macOS 27.2.1 Arm64 using Xcode 27.3. The Mac test binary targets macOS 14 and its renderer
 library targets macOS 12. Neither was tested on those older systems. The package declares
 iOS 17 for development. See the [iOS renderer](../ios/Renderer/README.md) for mobile builds. Device tests remain pending.
+
+## Apple development apps
+
+Use [Mac](../macos/README.md) or [iPhone and iPad](../ios/README.md) build instructions.
+The build script compiles the shared modules and viewer with the selected Apple SDK.
+Run `swift format lint --strict --recursive Viewer` from this directory as well as the
+package checks. SwiftLint uses the same line breaks for `else` and `catch` as swift-format.
+The session tests exercise the shared checklist, switching between Source and Reader,
+reopening a file and preserving the last good snapshot after an error.
 
 ## Build and test
 

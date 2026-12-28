@@ -33,3 +33,5 @@ excluded:
   - .build
   - DerivedData
   - "**/Generated"
+statement_position:
+  statement_mode: uncuddled_else

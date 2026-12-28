@@ -11,7 +11,7 @@ Use Windows 10 1809 or later, Microsoft Edge WebView2 Runtime, and the .NET 10 S
 - [cli/](cli/README.md) builds the cross-platform .NET 10 desktop command without WinUI.
 - [tui/](tui/Pager.cs) builds into the same executable and handles keyboard navigation.
 - [core/](core/README.md) exports the renderer through a C interface. [tests/native/](tests/native/) uses the [shared fixtures](shared/).
-- [apple/](apple/README.md) provides Swift document snapshots to Apple clients.
+- [apple/](apple/README.md) shares the Swift packages and SwiftUI screen. [Mac](macos/README.md) and [iOS](ios/README.md) supply platform settings.
 - [ios/Renderer/](ios/Renderer/README.md) builds the shared renderer for Apple mobile devices and simulators.
 - [linux/](linux/README.md) hosts the Qt 6 window and its offscreen integration test.
 - `tests/`: xUnit core and command tests, native/published UI acceptance, and installed-update probes.
