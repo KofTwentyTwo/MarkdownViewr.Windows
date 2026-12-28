@@ -4,6 +4,8 @@
 
 ### Added
 
+- The Swift reader can load a selected file in the background. The [iOS build](ios/Renderer/README.md) shares the desktop renderer.
+
 - The [Swift package](apple/README.md) exposes Markdown source and passive HTML to Apple clients.
 
 - The [Linux preview](linux/README.md) opens local files and searches rendered text or Markdown source.

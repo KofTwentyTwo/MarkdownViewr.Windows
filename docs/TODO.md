@@ -5,7 +5,8 @@
 - [x] Share the read-only renderer and heading index with a desktop command and terminal reader.
 - [x] Open and search a local file with the native renderer in a Linux Qt window.
 - [x] Call the native renderer from Swift and compare the shared checklist on Linux x64 and macOS Arm64.
-- [ ] Build the iOS renderer and add SwiftUI readers for Mac, iPhone and iPad.
+- [ ] Exercise the device and simulator libraries inside the apps. Add native Swift CI.
+- [ ] Add SwiftUI readers for Mac, iPhone and iPad.
 - [ ] Profile long documents with many paragraphs. Allow cancellation while a document opens.
 - [ ] Verify the Linux desktop and upgrades. Add live reload, outline navigation, printing and native CI.
 - [ ] Verify native terminal behavior and package installation on each desktop.

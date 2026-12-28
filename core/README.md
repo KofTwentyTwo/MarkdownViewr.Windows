@@ -23,7 +23,7 @@ The [native test](../tests/native/renderer.cpp) links the built shared library. 
 [checklist](../shared/Trip.md) with `dotnet run --project cli -- --text shared/Trip.md`.
 The first item reads `[x] Passport` and the second reads `[ ] Camera`. The lock includes
 native compilers for Linux x64 and Mac Arm64 and x64. The [Swift package](../apple/README.md)
-links this library for its tests. Mac Arm64 passed. Mac x64 and iOS validation remain pending.
+links this library for its tests. Mac Arm64 passed. Mac x64 remains untested. The [iOS project](../ios/Renderer/README.md) compiles the same source with mobile runtime packs.
 
 ## Host contract
 

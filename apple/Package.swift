@@ -9,10 +9,11 @@ import PackageDescription
 let package = Package(
    name: "MarkdownViewr2",
    platforms: [.macOS(.v14), .iOS(.v17)],
-   products: [.library(name: "Reader", targets: ["Reader"])],
+   products: [.library(name: "Reader", targets: ["Reader"]), .library(name: "ReaderFiles", targets: ["ReaderFiles"])],
    targets: [
       .systemLibrary(name: "CMarkdown"),
       .target(name: "Reader", dependencies: ["CMarkdown"]),
-      .testTarget(name: "ReaderTests", dependencies: ["Reader", "CMarkdown"]),
+      .target(name: "ReaderFiles", dependencies: ["Reader"]),
+      .testTarget(name: "ReaderTests", dependencies: ["Reader", "ReaderFiles", "CMarkdown"]),
    ]
 )

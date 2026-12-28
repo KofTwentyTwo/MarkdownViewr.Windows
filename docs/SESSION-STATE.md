@@ -4,7 +4,7 @@ Updated: 2026-12-27
 
 ## MarkdownViewr2
 
-The [Swift binding](../apple/README.md) passed its package tests on Linux x64 and macOS Arm64. The apps and iOS build remain pending.
+The [Swift binding](../apple/README.md) passed its package tests on Linux x64 and macOS Arm64. The [iOS renderer](../ios/Renderer/README.md) uses a separate project to keep mobile runtime packs out of the desktop build. App testing remains pending.
 The Linux Qt reader uses the [native binding](../core/README.md) and passed the Debian 13 x64 offscreen test. Desktop and package checks remain pending.
 The desktop command uses the existing managed renderer without starting WinUI.
 Linux pipe and interactive tests pass. The Windows package identity is unchanged.

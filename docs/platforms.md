@@ -17,9 +17,10 @@ Opening a path through Windows file activation launches the graphical reader. Th
 ## Apple integration
 
 The [Swift package](../apple/README.md) uses the same renderer for document snapshots.
-All four tests passed on Linux x64 and macOS 27.2.1 Arm64. The test binary targets macOS 14.
-Tests on macOS 14, Mac x64 and iOS remain pending. The Mac, iPhone and iPad apps still need
+The binding and file tests passed on Linux x64 and macOS 27.2.1 Arm64. The test binary targets macOS 14.
+Arm64 device and simulator libraries passed Swift link checks targeting iOS 17. Execution on macOS 14, Mac x64 and iOS remains pending. The Mac, iPhone and iPad apps still need
 native builds and tests.
+The [mobile renderer](../ios/Renderer/README.md) builds from the shared source. The Swift file reader limits reads on a background thread and releases any temporary access before parsing.
 
 ## Linux graphical preview
 
